@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thandolwethu Thombela — IT Support Technician</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a26;
+    --accent: #00e5ff; --accent2: #7c3aed; --accent3: #f59e0b;
+    --green: #10b981; --text: #e8e8f0; --muted: #6b7280; --border: rgba(0,229,255,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1rem 4rem; background: rgba(10,10,15,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(124,58,237,0.12) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,229,255,0.08) 0%, transparent 60%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+  /* Floating tech emojis */
+  .float-emoji { position: absolute; font-size: 2rem; opacity: 0.07; animation: floatAround 8s ease-in-out infinite; pointer-events: none; }
+  .float-emoji:nth-child(1) { top: 15%; left: 70%; animation-delay: 0s; font-size: 2.5rem; }
+  .float-emoji:nth-child(2) { top: 30%; right: 8%; animation-delay: 1.5s; font-size: 1.8rem; }
+  .float-emoji:nth-child(3) { bottom: 30%; left: 65%; animation-delay: 3s; font-size: 2.2rem; }
+  .float-emoji:nth-child(4) { top: 60%; right: 20%; animation-delay: 2s; font-size: 1.5rem; }
+  .float-emoji:nth-child(5) { bottom: 15%; left: 75%; animation-delay: 4s; }
+  .float-emoji:nth-child(6) { top: 20%; right: 30%; animation-delay: 0.5s; font-size: 1.6rem; }
+  @keyframes floatAround { 0%,100% { transform: translateY(0) rotate(0deg); } 33% { transform: translateY(-18px) rotate(5deg); } 66% { transform: translateY(10px) rotate(-3deg); } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; animation: fadeUp 0.8s ease both; }
+  .hero-tag::before { content: ''; display: block; width: 40px; height: 1px; background: var(--accent); }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6.5vw, 5.5rem); font-weight: 900; line-height: 1; margin-bottom: 0.5rem; animation: fadeUp 0.8s ease 0.1s both; }
+  .hero-name span { color: var(--accent); display: block; }
+  .hero-title { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; letter-spacing: 0.05em; animation: fadeUp 0.8s ease 0.2s both; }
+  .hero-desc { font-size: 1rem; line-height: 1.8; max-width: 580px; margin-bottom: 2.5rem; opacity: 0.8; animation: fadeUp 0.8s ease 0.3s both; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.4s both; margin-bottom: 3rem; }
+  .hero-tech-strip { display: flex; gap: 1.5rem; flex-wrap: wrap; animation: fadeUp 0.8s ease 0.5s both; }
+  .tech-pill { display: flex; align-items: center; gap: 0.4rem; font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 20px; letter-spacing: 0.05em; }
+  .tech-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 2px; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; display: inline-block; }
+  .btn-primary { background: var(--accent); color: #000; font-weight: 500; }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,255,0.3); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2rem; animation: fadeIn 1s ease 0.6s both; }
+  .stat { text-align: right; border-right: 2px solid var(--accent); padding-right: 1.5rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { font-size: 1rem; line-height: 1.9; color: rgba(232,232,240,0.8); margin-bottom: 1.5rem; }
+  .about-contact { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+  .about-contact-item { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 0.6rem; }
+  .about-highlights { display: flex; flex-direction: column; gap: 1.2rem; }
+  .highlight-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 1.4rem; border-radius: 2px; transition: all 0.3s; }
+  .highlight-card:hover { background: var(--bg3); transform: translateX(4px); }
+  .highlight-card h4 { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+  .highlight-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg2); }
+  .exp-card { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden; margin-bottom: 1.5rem; }
+  .exp-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .exp-card:hover { border-color: rgba(0,229,255,0.3); box-shadow: 0 8px 30px rgba(0,0,0,0.3); transform: translateY(-2px); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .exp-company { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); display: flex; align-items: center; gap: 0.4rem; }
+  .exp-meta { text-align: right; }
+  .exp-date { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+  .exp-location { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
+  .exp-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 20px; background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.2); margin-bottom: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-bullets li { font-size: 0.88rem; color: rgba(232,232,240,0.75); line-height: 1.6; padding-left: 1.4rem; position: relative; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.15rem; }
+  .exp-tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .exp-tag { font-family: 'DM Mono', monospace; font-size: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 2px; background: var(--bg2); border: 1px solid var(--border); color: var(--muted); }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .edu-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 1.75rem; transition: all 0.3s; }
+  .edu-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .edu-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .edu-inst { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .edu-degree { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; line-height: 1.4; }
+  .edu-field { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .edu-date { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); }
+  .edu-grades { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .edu-grade-row { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); padding: 0.2rem 0; }
+  .distinction { color: var(--accent3) !important; }
+
+  /* CERTIFICATIONS */
+  #certifications { background: var(--bg2); }
+  .cert-filter { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .filter-btn { font-family: 'DM Mono', monospace; font-size: 0.65rem; padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s; letter-spacing: 0.1em; text-transform: uppercase; }
+  .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .cert-card { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem; transition: all 0.3s; position: relative; overflow: hidden; }
+  .cert-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; opacity: 0; transition: opacity 0.3s; }
+  .cert-card.azure::before { background: linear-gradient(90deg, #0078d4, #7c3aed); }
+  .cert-card.aws::before { background: linear-gradient(90deg, #f59e0b, #ff6b00); }
+  .cert-card.linux::before { background: linear-gradient(90deg, #00e5ff, #10b981); }
+  .cert-card.network::before { background: linear-gradient(90deg, #10b981, #00e5ff); }
+  .cert-card.windows::before { background: linear-gradient(90deg, #ef4444, #f59e0b); }
+  .cert-card:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .cert-card:hover::before { opacity: 1; }
+  .cert-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .cert-badge { font-family: 'DM Mono', monospace; font-size: 0.6rem; padding: 0.25rem 0.65rem; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; display: inline-block; }
+  .badge-linux { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+  .badge-microsoft { background: rgba(0,120,212,0.15); color: #60a5fa; border: 1px solid rgba(0,120,212,0.3); }
+  .badge-aws { background: rgba(245,158,11,0.1); color: var(--accent3); border: 1px solid rgba(245,158,11,0.2); }
+  .badge-network { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+  .badge-windows { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .cert-title { font-size: 0.9rem; font-weight: 500; line-height: 1.5; margin-bottom: 0.75rem; }
+  .cert-meta { display: flex; justify-content: space-between; align-items: center; }
+  .cert-issuer { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); }
+  .cert-date { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--accent); }
+  .cert-duration { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--muted); margin-top: 0.3rem; }
+  .cert-id { font-family: 'DM Mono', monospace; font-size: 0.57rem; color: rgba(107,114,128,0.5); margin-top: 0.25rem; }
+  .cert-card.hidden { display: none; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-group { background: var(--bg2); border: 1px solid var(--border); padding: 1.75rem; border-radius: 4px; transition: all 0.3s; }
+  .skill-group:hover { border-color: rgba(0,229,255,0.2); }
+  .skill-group-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .skill-group-icon { font-size: 1.3rem; }
+  .skill-group h3 { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { font-family: 'DM Mono', monospace; font-size: 0.62rem; padding: 0.3rem 0.7rem; border-radius: 2px; background: var(--bg3); border: 1px solid var(--border); color: var(--text); letter-spacing: 0.05em; transition: all 0.2s; }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
+  .skill-tag.exp { border-color: rgba(0,229,255,0.3); color: var(--accent); background: rgba(0,229,255,0.05); }
+
+  /* JOURNEY */
+  #journey { background: var(--bg2); }
+  .timeline { position: relative; padding-left: 3rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--accent), var(--accent2), transparent); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; padding-left: 1.5rem; }
+  .timeline-dot { position: absolute; left: -3.35rem; top: 0.2rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); border: 2px solid var(--bg2); }
+  .timeline-date { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .timeline-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+  .timeline-sub { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-text h3 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; }
+  .contact-text p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+  .availability-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .chip { font-family: 'DM Mono', monospace; font-size: 0.6rem; padding: 0.3rem 0.8rem; border-radius: 20px; background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.2); letter-spacing: 0.08em; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text); text-decoration: none; padding: 1rem 1.5rem; border: 1px solid var(--border); border-radius: 2px; transition: all 0.3s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+
+  footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+  .accent { color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; } .nav-links { display: none; }
+    .hero { padding: 7rem 2rem 4rem; } .hero-stats { display: none; }
+    section { padding: 4rem 2rem; }
+    .about-grid, .skills-grid, .contact-wrapper { grid-template-columns: 1fr; }
+    footer { padding: 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🖥️ N.T. Thombela</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <!-- floating tech emojis -->
+  <div class="float-emoji">☁️</div>
+  <div class="float-emoji">🔐</div>
+  <div class="float-emoji">🐧</div>
+  <div class="float-emoji">🌐</div>
+  <div class="float-emoji">⚙️</div>
+  <div class="float-emoji">🛡️</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">IT Support Technician · Cloud · Security · Networking</div>
+    <h1 class="hero-name">
+      Thandolwethu
+      <span>Thombela</span>
+    </h1>
+    <p class="hero-title">🏅 CompTIA Network+ &nbsp;·&nbsp; ☁️ Azure Administrator &nbsp;·&nbsp; 🔐 Azure Security Engineer &nbsp;·&nbsp; ☁️ AWS Cloud Practitioner</p>
+    <p class="hero-desc">IT Support Technician supporting 500+ users across multiple sites. Skilled in Active Directory, Office 365, cloud platforms, networking, and enterprise security tools. Reliable, solution-focused, and passionate about secure and efficient IT operations.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">💼 View Experience</a>
+      <a href="#certifications" class="btn btn-outline">🏅 Certifications</a>
+      <a href="mailto:sphesihlethombela18@gmail.com" class="btn btn-outline">✉️ Contact Me</a>
+    </div>
+    <div class="hero-tech-strip">
+      <span class="tech-pill">🐧 Linux</span>
+      <span class="tech-pill">☁️ Azure</span>
+      <span class="tech-pill">☁️ AWS</span>
+      <span class="tech-pill">🌐 Networking</span>
+      <span class="tech-pill">🔐 Security</span>
+      <span class="tech-pill">🪟 Windows</span>
+      <span class="tech-pill">📞 VoIP</span>
+      <span class="tech-pill">📊 Monitoring</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">👥 Users Supported</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">🏅 Certifications</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">☁️ Cloud Platforms</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am an IT Support Technician with hands-on experience supporting enterprise environments across multiple sites. My expertise spans Active Directory, Microsoft 365, networking infrastructure, cloud platforms (Azure & AWS), and endpoint security.</p>
+      <p>With a Diploma in IT from Mangosuthu University of Technology and an Advanced Diploma in progress at CPUT, I combine strong academic foundations with real-world IT experience.</p>
+      <p>I am open to remote, hybrid, on-site opportunities and willing to relocate or travel to deliver excellent IT support and solutions.</p>
+      <div class="about-contact">
+        <div class="about-contact-item">📞 <span style="color:var(--text)">076 454 0984</span></div>
+        <div class="about-contact-item">✉️ <span style="color:var(--text)">sphesihlethombela18@gmail.com</span></div>
+        <div class="about-contact-item">📍 <span style="color:var(--text)">South Africa · Open to Relocate</span></div>
+        <div class="about-contact-item">💼 <span style="color:var(--text)">Remote · Hybrid · On-Site · Travel</span></div>
+      </div>
+    </div>
+    <div class="about-highlights reveal">
+      <div class="highlight-card">
+        <h4>☁️ Cloud & Azure</h4>
+        <p>Microsoft Certified Azure Administrator & Security Engineer. AWS Cloud Practitioner. Hands-on with Azure admin, security policies, and cloud fundamentals.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🌐 Networking & Infrastructure</h4>
+        <p>CompTIA Network+ certified. Experienced in IP addressing, routing, NAT, VPN (FortiClient), RDS, Ubuntu Server, and Proxmox virtualisation.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>🔐 Security & Monitoring</h4>
+        <p>Hands-on with Zabbix, PRTG, Wazuh, Mimecast, Sophos, and Comodo. Strong focus on endpoint protection and secure access management.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>📞 Telecom & VoIP</h4>
+        <p>Experienced with Asterisk, FreePBX, SIP extensions, and call routing — bridging IT support with telephony infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-badge">🟢 Current Role</div>
+        <div class="exp-role">IT Technical Support Technician</div>
+        <div class="exp-company">🏢 Digital Solutions Group (DSG)</div>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">📅 Present</div>
+        <div class="exp-location">📍 Cape Town, South Africa</div>
+      </div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Provide IT support to <strong>500+ users</strong> across multiple locations — hardware, software, VPN, and printer issues.</li>
+      <li>Diagnose and remediate network and connectivity problems including VPN and local network outages.</li>
+      <li>Administer user accounts and permissions in <strong>Active Directory</strong> and <strong>Office 365</strong>.</li>
+      <li>Maintain endpoint and email security platforms — <strong>Sophos, Comodo, and Mimecast</strong>.</li>
+      <li>Document incidents, resolutions, and workarounds in the ticketing system for knowledge sharing.</li>
+    </ul>
+    <div class="exp-tech-tags">
+      <span class="exp-tag">🪪 Active Directory</span><span class="exp-tag">📧 Office 365</span><span class="exp-tag">🔒 Sophos</span><span class="exp-tag">🛡️ Mimecast</span><span class="exp-tag">🌐 VPN</span><span class="exp-tag">🖥️ Hardware Support</span><span class="exp-tag">🎫 Ticketing</span>
+    </div>
+  </div>
+
+  <div class="exp-card reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Junior ICT Specialist</div>
+        <div class="exp-company">🏢 Softkings IT Solutions</div>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">📅 May 2024 — Jun 2025</div>
+        <div class="exp-location">📍 Centurion, South Africa</div>
+      </div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Configured and deployed domain-joined laptops and desktops with standardised security policies.</li>
+      <li>Installed and supported Microsoft Office, Adobe, Sage, and internal business applications.</li>
+      <li>Managed Active Directory and Office 365 accounts — provisioning, group membership, and access control.</li>
+      <li>Troubleshot application, printer, and VPN issues; coordinated vendor escalations for complex incidents.</li>
+      <li>Maintained IT inventory and performed WordPress updates.</li>
+    </ul>
+    <div class="exp-tech-tags">
+      <span class="exp-tag">🪪 Active Directory</span><span class="exp-tag">📧 Office 365</span><span class="exp-tag">💻 Device Deployment</span><span class="exp-tag">🖨️ Printer Support</span><span class="exp-tag">🌐 VPN</span><span class="exp-tag">🌍 WordPress</span><span class="exp-tag">📦 Sage</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--bg2);">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-inst">Cape Peninsula University of Technology</div>
+      <div class="edu-degree">Advanced Diploma in Information Technology</div>
+      <div class="edu-field">Information Technology</div>
+      <div class="edu-date">📅 Present</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-inst">Mangosuthu University of Technology</div>
+      <div class="edu-degree">Diploma in Information Technology</div>
+      <div class="edu-field">Communication Networking</div>
+      <div class="edu-date">📅 Awarded 01-Dec-2021</div>
+      <div class="edu-grades">
+        <div class="edu-grade-row"><span>Communication Networks III</span><span class="distinction">✨ 82% — Distinction</span></div>
+        <div class="edu-grade-row"><span>Distributed Systems III</span><span class="distinction">✨ Distinction</span></div>
+        <div class="edu-grade-row"><span>IT Electronics III</span><span class="distinction">✨ Distinction</span></div>
+        <div class="edu-grade-row"><span>Industry Exposure III</span><span>Pass</span></div>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">📜</div>
+      <div class="edu-inst">Republic of South Africa — Umalusi</div>
+      <div class="edu-degree">National Senior Certificate</div>
+      <div class="edu-field">December 2018</div>
+      <div class="edu-grades">
+        <div class="edu-grade-row"><span>IsiZulu Home Language</span><span class="distinction">✨ 81% — Level 7</span></div>
+        <div class="edu-grade-row"><span>English FAL</span><span>72% — Level 6</span></div>
+        <div class="edu-grade-row"><span>Life Orientation</span><span class="distinction">✨ 83% — Level 7</span></div>
+        <div class="edu-grade-row"><span>Maritime Economics</span><span>76% — Level 6</span></div>
+        <div class="edu-grade-row"><span>Physical Sciences</span><span>61% — Level 5</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cert-filter reveal">
+    <button class="filter-btn active" onclick="filterCerts('all')">🏅 All</button>
+    <button class="filter-btn" onclick="filterCerts('azure')">☁️ Azure</button>
+    <button class="filter-btn" onclick="filterCerts('aws')">☁️ AWS</button>
+    <button class="filter-btn" onclick="filterCerts('network')">🌐 Network</button>
+    <button class="filter-btn" onclick="filterCerts('linux')">🐧 Linux+</button>
+    <button class="filter-btn" onclick="filterCerts('windows')">🪟 Windows</button>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card network reveal" data-cat="network">
+      <div class="cert-icon">🌐</div>
+      <span class="cert-badge badge-network">CompTIA</span>
+      <div class="cert-title">CompTIA Network+</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Oct 2023</span></div>
+      <div class="cert-id">ID: COMP001022377108 · Exp: Oct 2026</div>
+    </div>
+    <div class="cert-card azure reveal" data-cat="azure">
+      <div class="cert-icon">🔐</div>
+      <span class="cert-badge badge-microsoft">Microsoft Azure</span>
+      <div class="cert-title">Microsoft Certified: Azure Security Engineer Associate</div>
+      <div class="cert-meta"><span class="cert-issuer">Microsoft</span><span class="cert-date">Jul 2023</span></div>
+      <div class="cert-id">Cert No: N46DA6-FFAAF5</div>
+    </div>
+    <div class="cert-card azure reveal" data-cat="azure">
+      <div class="cert-icon">⚙️</div>
+      <span class="cert-badge badge-microsoft">Microsoft Azure</span>
+      <div class="cert-title">Microsoft Certified: Azure Administrator Associate</div>
+      <div class="cert-meta"><span class="cert-issuer">Microsoft</span><span class="cert-date">Dec 2022</span></div>
+      <div class="cert-id">Cert No: I535-4506</div>
+    </div>
+    <div class="cert-card aws reveal" data-cat="aws">
+      <div class="cert-icon">☁️</div>
+      <span class="cert-badge badge-aws">AWS</span>
+      <div class="cert-title">AWS Certified Cloud Practitioner</div>
+      <div class="cert-meta"><span class="cert-issuer">Amazon Web Services</span><span class="cert-date">Nov 2022</span></div>
+      <div class="cert-id">Code: 0QZS4LYKSMEE16CR · Exp: Nov 2025</div>
+    </div>
+    <div class="cert-card azure reveal" data-cat="azure">
+      <div class="cert-icon">🏗️</div>
+      <span class="cert-badge badge-microsoft">Microsoft</span>
+      <div class="cert-title">Microsoft Certified: Azure Fundamentals</div>
+      <div class="cert-meta"><span class="cert-issuer">Microsoft</span><span class="cert-date">—</span></div>
+    </div>
+    <div class="cert-card azure reveal" data-cat="azure">
+      <div class="cert-icon">🛡️</div>
+      <span class="cert-badge badge-microsoft">Microsoft</span>
+      <div class="cert-title">Microsoft Security, Compliance & Identity Fundamentals</div>
+      <div class="cert-meta"><span class="cert-issuer">Microsoft</span><span class="cert-date">—</span></div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">🐧</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Shell Scripting with Bash</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 1 hr 49 m</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">🔑</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Authentication & Authorization</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 1 hr 21 m</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">🔒</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Security Threats & Cryptography</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 1 hr 24 m</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">🧱</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Firewalls & Monitoring</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 1 hr 20 m</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">🌐</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Network Connectivity & Services</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 1 hr 2 m + 1 hr 16 m</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">💾</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Storage, File Systems & Permissions</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Feb–Apr 2026</span></div>
+      <div class="cert-duration">⏱ Multiple modules</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">⚙️</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Daemons, Processes & Software Management</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 1 hr 16 m + 38 m</div>
+    </div>
+    <div class="cert-card linux reveal" data-cat="linux">
+      <div class="cert-icon">🛡️</div>
+      <span class="cert-badge badge-linux">Linux+</span>
+      <div class="cert-title">Securing Linux & Managing SELinux</div>
+      <div class="cert-meta"><span class="cert-issuer">CompTIA</span><span class="cert-date">Apr 2026</span></div>
+      <div class="cert-duration">⏱ 52 m + 37 m</div>
+    </div>
+    <div class="cert-card windows reveal" data-cat="windows">
+      <div class="cert-icon">🪟</div>
+      <span class="cert-badge badge-windows">Windows</span>
+      <div class="cert-title">Windows 11 Desktop Troubleshooting</div>
+      <div class="cert-meta"><span class="cert-issuer">Windows</span><span class="cert-date">Nov 2025</span></div>
+      <div class="cert-duration">⏱ 1 hr 24 m</div>
+    </div>
+    <div class="cert-card windows reveal" data-cat="windows">
+      <div class="cert-icon">🔧</div>
+      <span class="cert-badge badge-windows">Microsoft</span>
+      <div class="cert-title">Troubleshoot Active Directory, Windows Startup & Teams</div>
+      <div class="cert-meta"><span class="cert-issuer">Microsoft</span><span class="cert-date">Feb 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-header"><span class="skill-group-icon">🪪</span><h3>Directory & Identity</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag exp">Active Directory</span><span class="skill-tag exp">Office 365</span><span class="skill-tag exp">User Provisioning</span><span class="skill-tag exp">Group Management</span><span class="skill-tag exp">Access Control</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-header"><span class="skill-group-icon">☁️</span><h3>Cloud Platforms</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag exp">Microsoft Azure</span><span class="skill-tag exp">AWS</span><span class="skill-tag exp">Azure Admin</span><span class="skill-tag exp">Azure Security</span><span class="skill-tag">WordPress</span><span class="skill-tag">Sage</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-header"><span class="skill-group-icon">🌐</span><h3>Networking & Systems</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag exp">IP Addressing</span><span class="skill-tag exp">Routing</span><span class="skill-tag exp">NAT</span><span class="skill-tag exp">VPN (FortiClient)</span><span class="skill-tag exp">Ubuntu Server</span><span class="skill-tag exp">Windows OS</span><span class="skill-tag exp">RDS</span><span class="skill-tag">Proxmox</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-header"><span class="skill-group-icon">📞</span><h3>Telecom & VoIP</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag exp">Asterisk</span><span class="skill-tag exp">FreePBX</span><span class="skill-tag exp">SIP Extensions</span><span class="skill-tag exp">Call Routing</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-header"><span class="skill-group-icon">🔐</span><h3>Security & Monitoring</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag exp">Zabbix</span><span class="skill-tag exp">PRTG</span><span class="skill-tag exp">Mimecast</span><span class="skill-tag exp">Sophos</span><span class="skill-tag">Wazuh</span><span class="skill-tag">Comodo</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-header"><span class="skill-group-icon">🐧</span><h3>Linux & Scripting</h3></div>
+      <div class="skill-tags">
+        <span class="skill-tag exp">Linux Admin</span><span class="skill-tag exp">Bash Scripting</span><span class="skill-tag exp">SELinux</span><span class="skill-tag exp">File Systems</span><span class="skill-tag exp">Network Services</span><span class="skill-tag exp">Shell Config</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-family:'DM Mono',monospace;font-size:0.63rem;color:var(--muted);margin-top:1.5rem;">
+    <span style="color:var(--accent)">■</span> Cyan highlight = Experienced &nbsp;&nbsp; <span style="color:var(--muted)">■</span> Grey = Familiar
+  </p>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" style="background:var(--bg2);">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Career Journey</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">December 2018</div>
+      <div class="timeline-title">📜 National Senior Certificate</div>
+      <div class="timeline-sub">Distinctions in IsiZulu (81%) and Life Orientation (83%)</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2019 — 2021</div>
+      <div class="timeline-title">🎓 Diploma in IT — Mangosuthu University of Technology</div>
+      <div class="timeline-sub">Communication Networking · Distinctions in Communication Networks III, Distributed Systems III & IT Electronics III</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">November 2022</div>
+      <div class="timeline-title">☁️ AWS Certified Cloud Practitioner</div>
+      <div class="timeline-sub">First cloud certification — Amazon Web Services</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">December 2022</div>
+      <div class="timeline-title">⚙️ Microsoft Certified: Azure Administrator Associate</div>
+      <div class="timeline-sub">Cert No: I535-4506</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">July 2023</div>
+      <div class="timeline-title">🔐 Microsoft Certified: Azure Security Engineer Associate</div>
+      <div class="timeline-sub">Advancing into cloud security specialisation</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">October 2023</div>
+      <div class="timeline-title">🌐 CompTIA Network+ Certified</div>
+      <div class="timeline-sub">ID: COMP001022377108 · Valid until Oct 2026</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">May 2024 — Jun 2025</div>
+      <div class="timeline-title">🏢 Junior ICT Specialist — Softkings IT Solutions</div>
+      <div class="timeline-sub">Centurion · Active Directory, Office 365, device deployment, endpoint support</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Nov 2025 — Apr 2026</div>
+      <div class="timeline-title">🐧 Completed Full CompTIA Linux+ Curriculum</div>
+      <div class="timeline-sub">14 modules — installation, security, networking, bash scripting, SELinux & more</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--accent3);box-shadow:0 0 12px var(--accent3);"></div>
+      <div class="timeline-date" style="color:var(--accent3);">Present — 2026</div>
+      <div class="timeline-title">🟢 IT Technical Support Technician — Digital Solutions Group</div>
+      <div class="timeline-sub">Cape Town · Supporting 500+ users · Advanced Diploma in IT in progress at CPUT</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-text reveal">
+      <h3>Let's Connect 🤝</h3>
+      <p>Open to IT roles across support, cloud, networking, and security. Available for remote, hybrid, and on-site positions. Willing to relocate or travel.</p>
+      <div class="availability-chips">
+        <span class="chip">✅ Remote</span>
+        <span class="chip">✅ Hybrid</span>
+        <span class="chip">✅ On-Site</span>
+        <span class="chip">✅ Relocate</span>
+        <span class="chip">✅ Travel</span>
+      </div>
+      <a href="mailto:sphesihlethombela18@gmail.com" class="btn btn-primary">✉️ Send Email</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="tel:0764540984" class="contact-link">📞 076 454 0984</a>
+      <a href="mailto:sphesihlethombela18@gmail.com" class="contact-link">✉️ sphesihlethombela18@gmail.com</a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">💼 LinkedIn Profile</a>
+      <a href="#" class="contact-link">📍 South Africa · Open to Relocate</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span class="accent">Nontembeko Thandolwethu Thombela</span> 🖥️</p>
+  <p>IT Support Technician · <span class="accent">South Africa</span> 🇿🇦</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+    navLinks.forEach(l => { l.style.color = l.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
+  });
+
+  // Cert filter
+  function filterCerts(cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.cert-card').forEach(c => {
+      if (cat === 'all' || c.dataset.cat === cat) c.classList.remove('hidden');
+      else c.classList.add('hidden');
+    });
+  }
+</script>
+</body>
+</html>
